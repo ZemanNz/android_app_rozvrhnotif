@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Android 13+: runtime permission pro notifikace -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+    <application
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_rozvrh"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_rozvrh_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.RozvrhNotif">
+
+        <!-- receiver MUSÍ být uvnitř <application> -->
+        <receiver
+            android:name=".notifications.ClassReminderReceiver"
+            android:exported="false" />
+        <receiver
+            android:name=".notifications.BootReceiver"
+            android:enabled="true"
+            android:exported="true">
+            <intent-filter>
+                <!-- po plném startu telefonu (uživatel odemkne) -->
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <!-- volitelné: pokud chceš plánovat i před odemknutím (Direct Boot) -->
+                <action android:name="android.intent.action.LOCKED_BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:theme="@style/Theme.RozvrhNotif">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+
+</manifest>
